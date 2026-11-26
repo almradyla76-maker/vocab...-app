@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>مفكرتي للمفردات — مراجعة التكرار المتباعد</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #eef2f6;
+    --text: #16202a;
+    --muted: #5c6b7a;
+    --primary: #1e4d6b;
+    --primary-dark: #14364c;
+    --accent: #2a7b6f;
+    --danger: #b83232;
+    --danger-bg: #fdf1f1;
+    --success: #1f7a4c;
+    --success-bg: #eef9f2;
+    --border: #d9e1e8;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(22, 32, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 88px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 16px 18px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .today-pill {
+    font-size: 0.78rem;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .stats-strip {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.13);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .stat-chip strong {
+    font-size: 0.9rem;
+  }
+
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 14px 20px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .hint {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  input[type="text"],
+  select,
+  input[type="number"] {
+    width: 100%;
+    padding: 12px 13px;
+    font-size: 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus,
+  select:focus,
+  input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .en-input {
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 11px;
+    padding: 12px 16px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 46px;
+    transition: transform 0.06s, opacity 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    width: 100%;
+  }
+
+  .btn-success {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid #e6b8b8;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 7px 11px;
+    font-size: 0.82rem;
+    border-radius: 9px;
+  }
+
+  .row-inline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .audio-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--primary-dark);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 30px;
+  }
+  .audio-btn:active {
+    transform: scale(0.96);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 78px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #16202a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  .stage-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Review styles */
+  .session-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--primary-dark);
+  }
+
+  .badge-drill {
+    background: #fff3cd;
+    color: #7a5200;
+  }
+
+  .quiz-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+
+  .quiz-item.ok {
+    border-color: #8fd1ae;
+    background: var(--success-bg);
+  }
+
+  .quiz-item.err {
+    border-color: #e59a9a;
+    background: var(--danger-bg);
+  }
+
+  .quiz-prompt {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ar-word {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .feedback-box {
+    margin-top: 8px;
+    font-size: 0.84rem;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .accepted-list {
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .drill-box {
+    background: #fffaf0;
+    border: 1.5px solid #e6c57a;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  .drill-target {
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+  }
+
+  /* Archive styles */
+  .category-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .cat-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .cat-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .word-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .word-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .word-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Bottom navigation for mobile */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    z-index: 30;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+
+  .nav-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    min-height: 52px;
+  }
+
+  .nav-btn.active {
+    color: var(--primary);
+    background: var(--surface-2);
+  }
+
+  .nav-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .data-tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .selected-word-card {
+    outline: 2px solid var(--primary);
+    background: #f0f7fc !important;
+  }
+
+  .more-menu-wrap {
+    position: relative;
+  }
+  .more-dots-btn {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    min-height: 30px;
+  }
+  .more-dots-btn:active {
+    transform: scale(0.96);
+  }
+  .more-dropdown {
+    display: none;
+    position: fixed;
+    top: 58px;
+    left: 14px;
+    width: 265px;
+    max-width: calc(100vw - 28px);
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    padding: 8px;
+    z-index: 60;
+    text-align: right;
+  }
+  .more-dropdown.open {
+    display: block;
+  }
+  .more-menu-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 4px 10px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+  }
+  .more-menu-item {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .more-menu-item:hover {
+    background: var(--surface-2);
+  }
+  .more-menu-item.danger {
+    color: var(--danger);
+  }
+  .more-menu-item.danger:hover {
+    background: var(--danger-bg);
+  }
+  .card, .quiz-item, .word-card {
+    border-radius: 16px;
+  }
+  .card {
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(20, 54, 76, 0.06);
+  }
+  .btn {
+    border-radius: 12px;
+  }
+
+  @media (min-width: 720px) {
+    body {
+      padding-bottom: 24px;
+    }
+    nav.bottom-nav {
+      position: static;
+      max-width: 680px;
+      margin: 12px auto 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      bottom: 24px;
+    }
+  }
+</style>
+<meta name="theme-color" content="#14364c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="مفرداتي" />
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>مفكرتي للمفردات</h1>
+    <div class="row-inline" style="gap:6px;">
+      <span class="today-pill" id="todayDateLabel"></span>
+      <div class="more-menu-wrap">
+        <button type="button" class="more-dots-btn" id="moreDotsBtn" aria-label="خيارات إضافية" onclick="toggleMoreMenu(event)">⋮</button>
+        <div class="more-dropdown" id="moreDropdown">
+          <div class="more-menu-title" id="menuSelectedCounter">المحدد: 0 كلمة</div>
+          <button type="button" class="more-menu-item" onclick="menuSelectVisibleAction()">
+            <span>☑️ تحديد الكلمات الظاهرة</span>
+          </button>
+          <button type="button" class="more-menu-item" onclick="menuClearSelectionAction()">
+            <span>✖️ إلغاء التحديد</span>
+          </button>
+          <button type="button" class="more-menu-item" onclick="runFromMoreMenu(bulkReviewSelected)">
+            <span>📝 مراجعة الكلمات المحددة</span>
+          </button>
+          <button type="button" class="more-menu-item" onclick="runFromMoreMenu(bulkAdvanceStageSelected)">
+            <span>⏭️ نقل المحدد للمرحلة التالية</span>
+          </button>
+          <button type="button" class="more-menu-item danger" onclick="runFromMoreMenu(bulkDeleteSelected)">
+            <span>🗑️ حذف الكلمات المحددة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-strip" id="statsStrip"></div>
+</header>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button class="nav-btn active" data-tab="review" onclick="switchTab('review')">
+    <span class="nav-icon">📝</span>
+    <span>المراجعة</span>
+  </button>
+  <button class="nav-btn" data-tab="add" onclick="switchTab('add')">
+    <span class="nav-icon">➕</span>
+    <span>كلمات جديدة</span>
+  </button>
+  <button class="nav-btn" data-tab="stages" onclick="switchTab('stages')">
+    <span class="nav-icon">📅</span>
+    <span>المراحل</span>
+  </button>
+  <button class="nav-btn" data-tab="archive" onclick="switchTab('archive')">
+    <span class="nav-icon">🗂️</span>
+    <span>الأرشيف</span>
+  </button>
+</nav>
+
+<main>
+  <!-- TAB 1: REVIEW -->
+  <section id="tab-review" class="tab-panel active">
+    <div class="card">
+      <div class="session-bar">
+        <div>
+          <h2 class="card-title" style="margin:0;" id="sessionTitleLabel">جلسة المراجعة المجدولة (ترجمة عكسية)</h2>
+          <span class="hint" id="dueSummaryText" style="margin:0;"></span>
+        </div>
+        <div class="row-inline">
+          <label for="batchSizeInput" style="margin:0; font-size:0.82rem;">عدد الكلمات:</label>
+          <input type="number" id="batchSizeInput" value="15" min="1" max="100" style="width:74px; padding:8px; min-height:38px;" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="startNewSession(true)">المستحقة اليوم</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:11px; padding:10px 12px; margin-bottom:12px;">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--primary-dark); margin-bottom:6px;">
+          مراجعة حرة اختيارية (دون تغيير مواعيد التكرار المتباعد)
+        </div>
+        <div class="row-inline">
+          <select id="freePosSelect" style="flex:1; min-width:140px; padding:8px 10px; min-height:38px; font-size:0.86rem;">
+            <option value="الكل">كل الأنواع (عشوائي)</option>
+            <option value="أسماء">أسماء</option>
+            <option value="أفعال">أفعال</option>
+            <option value="صفات">صفات</option>
+            <option value="ظروف">ظروف</option>
+            <option value="أسماء إشارة">أسماء إشارة</option>
+            <option value="ضمائر">ضمائر</option>
+            <option value="حروف جر وربط">حروف جر وربط</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+          <button type="button" class="btn btn-success btn-sm" onclick="startFreePractice()">ابدأ مراجعة حرة</button>
+        </div>
+      </div>
+
+      <div id="reviewContainer"></div>
+    </div>
+
+    <div id="drillContainer"></div>
+  </section>
+
+  <!-- TAB 2: ADD NEW WORDS -->
+  <section id="tab-add" class="tab-panel">
+    <div class="card">
+      <h2 class="card-title">إضافة كلمة جديدة</h2>
+      <form id="addWordForm" onsubmit="handleAddWord(event)">
+        <div class="form-group">
+          <label for="arInput">المعنى العربي *</label>
+          <input type="text" id="arInput" placeholder="مثال: سريع / متسارع" required autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="enInput">الكلمة أو المرادفات الإنجليزية * (مطابقة إملائية صارمة)</label>
+          <input type="text" id="enInput" class="en-input" placeholder="مثال: fast, quick" required autocomplete="off" autocapitalize="none" spellcheck="false" />
+          <span class="hint">إذا كان للمعنى أكثر من مرادف صحيح، افصل بينها بفاصلة (<code>,</code>) أو فاصلة منقوطة (<code>;</code>). أي كلمة صحيحة تكتبها تُقبل مباشرة دون إظهار قائمة المرادفات البديلة.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="posInput">النوع النحوي</label>
+          <select id="posInput">
+            <option value="أسماء">أسماء (Nouns)</option>
+            <option value="أفعال">أفعال (Verbs)</option>
+            <option value="صفات">صفات (Adjectives)</option>
+            <option value="ظروف">ظروف (Adverbs)</option>
+            <option value="أسماء إشارة">أسماء إشارة (Demonstratives)</option>
+            <option value="ضمائر">ضمائر (Pronouns)</option>
+            <option value="حروف جر وربط">حروف جر وربط (Prepositions & Conjunctions)</option>
+            <option value="أخرى">أخرى (Other)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customStageSelect">المرحلة الأولية</label>
+          <select id="customStageSelect" onchange="syncDefaultDateForStage()">
+            <option value="0" selected>بعد يوم (المرحلة 1)</option>
+            <option value="1">بعد 3 أيام (المرحلة 2)</option>
+            <option value="2">بعد أسبوع (المرحلة 3)</option>
+            <option value="3">بعد أسبوعين (المرحلة 4)</option>
+            <option value="4">بعد شهر (المرحلة 5)</option>
+            <option value="5">بعد عام (المرحلة 6)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customReviewDateInput">تحديد موعد المراجعة يدوياً (اختياري)</label>
+          <div class="row-inline" style="gap:8px;">
+            <input type="date" id="customReviewDateInput" style="flex:1; padding:11px 12px; border:1.5px solid var(--border); border-radius:11px; background:#fff; color:var(--text); font-size:0.95rem;" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setAddDateToToday()">اجعله اليوم</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">حفظ وإدخال في جدول المراجعة (بعد يوم)</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">أحدث الكلمات المضافة</h2>
+      <div id="recentAddedList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">نسخ احتياطي واستعادة البيانات</h2>
+      <p class="hint" style="margin-bottom:10px;">تُحفظ بياناتك تلقائياً في متصفح الهاتف. يمكنك تنزيل نسخة احتياطية أو استعادتها في أي وقت.</p>
+      <div class="data-tools">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportData()">تصدير نسخة (JSON)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('importFileInput').click()">استيراد ملف</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="loadInitial148Split()">إدراج الأفعال الـ 148 (130 أسبوع / 18 يوم)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="togglePasteBox()">لصق نص JSON مباشرة</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="importData(event)" />
+      </div>
+      <div id="pasteJsonBox" style="display:none; margin-top:12px;">
+        <label for="jsonPasteTextarea" style="font-size:0.84rem;">الصق محتوى JSON هنا ثم اضغط اعتماد:</label>
+        <textarea id="jsonPasteTextarea" class="en-input" rows="6" style="width:100%; padding:10px; border:1.5px solid var(--border); border-radius:11px; font-size:0.82rem;" placeholder='{"words": [...]}'></textarea>
+        <div class="row-inline" style="margin-top:8px;">
+          <button type="button" class="btn btn-success btn-sm" onclick="importFromPastedJson()">اعتماد واستيراد الكلمات</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="togglePasteBox(false)">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STAGES -->
+  <section id="tab-stages" class="tab-panel">
+    <div class="card">
+      <div class="session-bar">
+        <h2 class="card-title" style="margin:0;">كلمات المراحل (بعد يوم — 3 أيام — أسبوع — أسبوعين — شهر — عام)</h2>
+      </div>
+      <div class="stage-pills" id="stagesTabPills"></div>
+      <div id="stagesTabList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ARCHIVE -->
+  <section id="tab-archive" class="tab-panel">
+    <div class="card">
+      <div class="session-bar">
+        <h2 class="card-title" style="margin:0;">الأرشيف الكامل حسب النوع النحوي</h2>
+      </div>
+      <div class="form-group">
+        <input type="text" id="archiveSearchInput" placeholder="ابحث بالعربي أو بالإنجليزي..." oninput="renderArchive()" autocomplete="off" />
+      </div>
+      <div class="category-pills" id="categoryPills"></div>
+      <div id="archiveList"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const STORAGE_KEY = "vocab_srs_mobile_v1";
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const INITIAL_148_VERBS = [{"id": "w_verb_001", "ar": "يذهب", "synonyms": ["go"], "pos": "أفعال", "stage": 0, "createdAt": 1774000001000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_002", "ar": "يأتي", "synonyms": ["come"], "pos": "أفعال", "stage": 0, "createdAt": 1774000002000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_003", "ar": "يرى", "synonyms": ["see"], "pos": "أفعال", "stage": 0, "createdAt": 1774000003000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_004", "ar": "ينظر", "synonyms": ["look"], "pos": "أفعال", "stage": 0, "createdAt": 1774000004000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_005", "ar": "يريد", "synonyms": ["want"], "pos": "أفعال", "stage": 0, "createdAt": 1774000005000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_006", "ar": "يعطي", "synonyms": ["give"], "pos": "أفعال", "stage": 0, "createdAt": 1774000006000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_007", "ar": "يأخذ", "synonyms": ["take"], "pos": "أفعال", "stage": 0, "createdAt": 1774000007000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_008", "ar": "يحضر / يجلب", "synonyms": ["bring"], "pos": "أفعال", "stage": 0, "createdAt": 1774000008000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_009", "ar": "يفتح", "synonyms": ["open"], "pos": "أفعال", "stage": 0, "createdAt": 1774000009000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_010", "ar": "يغلق", "synonyms": ["close"], "pos": "أفعال", "stage": 0, "createdAt": 1774000010000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_011", "ar": "يمشي", "synonyms": ["walk"], "pos": "أفعال", "stage": 0, "createdAt": 1774000011000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_012", "ar": "يجري", "synonyms": ["run"], "pos": "أفعال", "stage": 0, "createdAt": 1774000012000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_013", "ar": "يصل", "synonyms": ["arrive"], "pos": "أفعال", "stage": 0, "createdAt": 1774000013000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_014", "ar": "يقرأ", "synonyms": ["read"], "pos": "أفعال", "stage": 0, "createdAt": 1774000014000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_015", "ar": "يكتب", "synonyms": ["write"], "pos": "أفعال", "stage": 0, "createdAt": 1774000015000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_016", "ar": "يستمع", "synonyms": ["listen"], "pos": "أفعال", "stage": 0, "createdAt": 1774000016000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_017", "ar": "يتحدث", "synonyms": ["speak"], "pos": "أفعال", "stage": 0, "createdAt": 1774000017000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_018", "ar": "يأكل", "synonyms": ["eat"], "pos": "أفعال", "stage": 0, "createdAt": 1774000018000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_019", "ar": "يشرب", "synonyms": ["drink"], "pos": "أفعال", "stage": 0, "createdAt": 1774000019000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_020", "ar": "يقفز", "synonyms": ["jump"], "pos": "أفعال", "stage": 0, "createdAt": 1774000020000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_021", "ar": "يجلس", "synonyms": ["sit"], "pos": "أفعال", "stage": 0, "createdAt": 1774000021000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_022", "ar": "يقف", "synonyms": ["stand"], "pos": "أفعال", "stage": 0, "createdAt": 1774000022000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_023", "ar": "يتخطى / يقفز مرحاً", "synonyms": ["skip"], "pos": "أفعال", "stage": 0, "createdAt": 1774000023000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_024", "ar": "يقفز على قدم", "synonyms": ["hop"], "pos": "أفعال", "stage": 0, "createdAt": 1774000024000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_025", "ar": "يموت", "synonyms": ["die"], "pos": "أفعال", "stage": 0, "createdAt": 1774000025000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_026", "ar": "يقتل", "synonyms": ["kill"], "pos": "أفعال", "stage": 0, "createdAt": 1774000026000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_027", "ar": "يستعير", "synonyms": ["borrow"], "pos": "أفعال", "stage": 0, "createdAt": 1774000027000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_028", "ar": "يحتاج", "synonyms": ["need"], "pos": "أفعال", "stage": 0, "createdAt": 1774000028000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_029", "ar": "يغادر", "synonyms": ["leave"], "pos": "أفعال", "stage": 0, "createdAt": 1774000029000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_030", "ar": "يكون", "synonyms": ["be"], "pos": "أفعال", "stage": 0, "createdAt": 1774000030000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_031", "ar": "يمتلك / لديه", "synonyms": ["have"], "pos": "أفعال", "stage": 0, "createdAt": 1774000031000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_032", "ar": "يفعل", "synonyms": ["do"], "pos": "أفعال", "stage": 0, "createdAt": 1774000032000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_033", "ar": "يطير", "synonyms": ["fly"], "pos": "أفعال", "stage": 0, "createdAt": 1774000033000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_034", "ar": "يسبح", "synonyms": ["swim"], "pos": "أفعال", "stage": 0, "createdAt": 1774000034000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_035", "ar": "يتسلق", "synonyms": ["climb"], "pos": "أفعال", "stage": 0, "createdAt": 1774000035000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_036", "ar": "ينام", "synonyms": ["sleep"], "pos": "أفعال", "stage": 0, "createdAt": 1774000036000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_037", "ar": "يستيقظ", "synonyms": ["wake"], "pos": "أفعال", "stage": 0, "createdAt": 1774000037000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_038", "ar": "يشاهد", "synonyms": ["watch"], "pos": "أفعال", "stage": 0, "createdAt": 1774000038000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_039", "ar": "ينظف", "synonyms": ["clean"], "pos": "أفعال", "stage": 0, "createdAt": 1774000039000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_040", "ar": "يطبخ", "synonyms": ["cook"], "pos": "أفعال", "stage": 0, "createdAt": 1774000040000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_041", "ar": "يقطع", "synonyms": ["cut"], "pos": "أفعال", "stage": 0, "createdAt": 1774000041000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_042", "ar": "يحب / يعجب بـ", "synonyms": ["like"], "pos": "أفعال", "stage": 0, "createdAt": 1774000042000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_043", "ar": "يحب بشدة", "synonyms": ["love"], "pos": "أفعال", "stage": 0, "createdAt": 1774000043000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_044", "ar": "يكره", "synonyms": ["hate"], "pos": "أفعال", "stage": 0, "createdAt": 1774000044000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_045", "ar": "يصبح", "synonyms": ["become"], "pos": "أفعال", "stage": 0, "createdAt": 1774000045000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_046", "ar": "يبدو", "synonyms": ["seem"], "pos": "أفعال", "stage": 0, "createdAt": 1774000046000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_047", "ar": "يتحرك", "synonyms": ["move"], "pos": "أفعال", "stage": 0, "createdAt": 1774000047000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_048", "ar": "يسافر", "synonyms": ["travel"], "pos": "أفعال", "stage": 0, "createdAt": 1774000048000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_049", "ar": "يدخل", "synonyms": ["enter"], "pos": "أفعال", "stage": 0, "createdAt": 1774000049000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_050", "ar": "يعود", "synonyms": ["return"], "pos": "أفعال", "stage": 0, "createdAt": 1774000050000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_051", "ar": "يركب", "synonyms": ["ride"], "pos": "أفعال", "stage": 0, "createdAt": 1774000051000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_052", "ar": "يسقط", "synonyms": ["fall"], "pos": "أفعال", "stage": 0, "createdAt": 1774000052000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_053", "ar": "يبيع", "synonyms": ["sell"], "pos": "أفعال", "stage": 0, "createdAt": 1774000053000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_054", "ar": "يدفع", "synonyms": ["pay"], "pos": "أفعال", "stage": 0, "createdAt": 1774000054000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_055", "ar": "ينفق / يقضي وقتاً", "synonyms": ["spend"], "pos": "أفعال", "stage": 0, "createdAt": 1774000055000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_056", "ar": "يحفظ / يوفر / ينقذ", "synonyms": ["save"], "pos": "أفعال", "stage": 0, "createdAt": 1774000056000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_057", "ar": "يبني", "synonyms": ["build"], "pos": "أفعال", "stage": 0, "createdAt": 1774000057000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_058", "ar": "ينمو / يكبر", "synonyms": ["grow"], "pos": "أفعال", "stage": 0, "createdAt": 1774000058000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_059", "ar": "يغير", "synonyms": ["change"], "pos": "أفعال", "stage": 0, "createdAt": 1774000059000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_060", "ar": "يتذكر", "synonyms": ["remember"], "pos": "أفعال", "stage": 0, "createdAt": 1774000060000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_061", "ar": "ينسى", "synonyms": ["forget"], "pos": "أفعال", "stage": 0, "createdAt": 1774000061000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_062", "ar": "يتعلم", "synonyms": ["learn"], "pos": "أفعال", "stage": 0, "createdAt": 1774000062000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_063", "ar": "يحاول", "synonyms": ["try"], "pos": "أفعال", "stage": 0, "createdAt": 1774000063000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_064", "ar": "يدرس", "synonyms": ["teach"], "pos": "أفعال", "stage": 0, "createdAt": 1774000064000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_065", "ar": "يتمنى", "synonyms": ["hope"], "pos": "أفعال", "stage": 0, "createdAt": 1774000065000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_066", "ar": "يقول", "synonyms": ["say"], "pos": "أفعال", "stage": 0, "createdAt": 1774000066000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_067", "ar": "يبقى", "synonyms": ["stay"], "pos": "أفعال", "stage": 0, "createdAt": 1774000067000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_068", "ar": "يحصل على", "synonyms": ["get"], "pos": "أفعال", "stage": 0, "createdAt": 1774000068000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_069", "ar": "يصنع / يفعل", "synonyms": ["make"], "pos": "أفعال", "stage": 0, "createdAt": 1774000069000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_070", "ar": "يعرف", "synonyms": ["know"], "pos": "أفعال", "stage": 0, "createdAt": 1774000070000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_071", "ar": "يفكر", "synonyms": ["think"], "pos": "أفعال", "stage": 0, "createdAt": 1774000071000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_072", "ar": "يستخدم", "synonyms": ["use"], "pos": "أفعال", "stage": 0, "createdAt": 1774000072000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_073", "ar": "يعثر / يجد", "synonyms": ["find"], "pos": "أفعال", "stage": 0, "createdAt": 1774000073000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_074", "ar": "يخبر", "synonyms": ["tell"], "pos": "أفعال", "stage": 0, "createdAt": 1774000074000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_075", "ar": "يسأل", "synonyms": ["ask"], "pos": "أفعال", "stage": 0, "createdAt": 1774000075000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_076", "ar": "يعمل", "synonyms": ["work"], "pos": "أفعال", "stage": 0, "createdAt": 1774000076000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_077", "ar": "يشعر", "synonyms": ["feel"], "pos": "أفعال", "stage": 0, "createdAt": 1774000077000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_078", "ar": "يتصل / ينادي", "synonyms": ["call"], "pos": "أفعال", "stage": 0, "createdAt": 1774000078000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_079", "ar": "يعيش", "synonyms": ["live"], "pos": "أفعال", "stage": 0, "createdAt": 1774000079000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_080", "ar": "يخسر / يفقد", "synonyms": ["lose"], "pos": "أفعال", "stage": 0, "createdAt": 1774000080000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_081", "ar": "يقابل", "synonyms": ["meet"], "pos": "أفعال", "stage": 0, "createdAt": 1774000081000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_082", "ar": "يفوز", "synonyms": ["win"], "pos": "أفعال", "stage": 0, "createdAt": 1774000082000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_083", "ar": "يلعب", "synonyms": ["play"], "pos": "أفعال", "stage": 0, "createdAt": 1774000083000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_084", "ar": "يفهم", "synonyms": ["understand"], "pos": "أفعال", "stage": 0, "createdAt": 1774000084000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_085", "ar": "يتوقف", "synonyms": ["stop"], "pos": "أفعال", "stage": 0, "createdAt": 1774000085000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_086", "ar": "يوافق", "synonyms": ["agree"], "pos": "أفعال", "stage": 0, "createdAt": 1774000086000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_087", "ar": "لا يوافق", "synonyms": ["disagree"], "pos": "أفعال", "stage": 0, "createdAt": 1774000087000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_088", "ar": "يمسك", "synonyms": ["hold"], "pos": "أفعال", "stage": 0, "createdAt": 1774000088000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_089", "ar": "يصدق / يعتقد / يؤمن", "synonyms": ["believe"], "pos": "أفعال", "stage": 0, "createdAt": 1774000089000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_090", "ar": "يحدث", "synonyms": ["happen"], "pos": "أفعال", "stage": 0, "createdAt": 1774000090000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_091", "ar": "يوفر / يقدم", "synonyms": ["provide"], "pos": "أفعال", "stage": 0, "createdAt": 1774000091000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_092", "ar": "يستمر", "synonyms": ["continue"], "pos": "أفعال", "stage": 0, "createdAt": 1774000092000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_093", "ar": "يتضمن / يشمل", "synonyms": ["include"], "pos": "أفعال", "stage": 0, "createdAt": 1774000093000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_094", "ar": "يختار", "synonyms": ["choose"], "pos": "أفعال", "stage": 0, "createdAt": 1774000094000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_095", "ar": "يضرب", "synonyms": ["hit"], "pos": "أفعال", "stage": 0, "createdAt": 1774000095000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_096", "ar": "يضع / يحدد", "synonyms": ["set"], "pos": "أفعال", "stage": 0, "createdAt": 1774000096000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_097", "ar": "يقود", "synonyms": ["lead"], "pos": "أفعال", "stage": 0, "createdAt": 1774000097000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_098", "ar": "يتابع / يتبع", "synonyms": ["follow"], "pos": "أفعال", "stage": 0, "createdAt": 1774000098000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_099", "ar": "يخلق / ينشئ", "synonyms": ["create"], "pos": "أفعال", "stage": 0, "createdAt": 1774000099000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_100", "ar": "يعرض", "synonyms": ["offer"], "pos": "أفعال", "stage": 0, "createdAt": 1774000100000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_101", "ar": "يعتبر", "synonyms": ["consider"], "pos": "أفعال", "stage": 0, "createdAt": 1774000101000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_102", "ar": "يظهر", "synonyms": ["appear"], "pos": "أفعال", "stage": 0, "createdAt": 1774000102000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_103", "ar": "يشتري", "synonyms": ["buy"], "pos": "أفعال", "stage": 0, "createdAt": 1774000103000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_104", "ar": "ينتظر", "synonyms": ["wait"], "pos": "أفعال", "stage": 0, "createdAt": 1774000104000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_105", "ar": "يخدم", "synonyms": ["serve"], "pos": "أفعال", "stage": 0, "createdAt": 1774000105000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_106", "ar": "يرسل", "synonyms": ["send"], "pos": "أفعال", "stage": 0, "createdAt": 1774000106000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_107", "ar": "يتوقع", "synonyms": ["expect"], "pos": "أفعال", "stage": 0, "createdAt": 1774000107000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_108", "ar": "يصل", "synonyms": ["reach"], "pos": "أفعال", "stage": 0, "createdAt": 1774000108000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_109", "ar": "يبقى / يظل", "synonyms": ["remain"], "pos": "أفعال", "stage": 0, "createdAt": 1774000109000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_110", "ar": "يكسر", "synonyms": ["break"], "pos": "أفعال", "stage": 0, "createdAt": 1774000110000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_111", "ar": "يسحب", "synonyms": ["pull"], "pos": "أفعال", "stage": 0, "createdAt": 1774000111000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_112", "ar": "ينجح / يمر", "synonyms": ["pass"], "pos": "أفعال", "stage": 0, "createdAt": 1774000112000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_113", "ar": "يقرر", "synonyms": ["decide"], "pos": "أفعال", "stage": 0, "createdAt": 1774000113000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_114", "ar": "يطور", "synonyms": ["develop"], "pos": "أفعال", "stage": 0, "createdAt": 1774000114000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_115", "ar": "يقترح", "synonyms": ["suggest"], "pos": "أفعال", "stage": 0, "createdAt": 1774000115000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_116", "ar": "يرفع / يربي", "synonyms": ["raise"], "pos": "أفعال", "stage": 0, "createdAt": 1774000116000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_117", "ar": "ينتهي", "synonyms": ["end"], "pos": "أفعال", "stage": 0, "createdAt": 1774000117000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_118", "ar": "يبدأ", "synonyms": ["start"], "pos": "أفعال", "stage": 0, "createdAt": 1774000118000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_119", "ar": "يستريح", "synonyms": ["relax"], "pos": "أفعال", "stage": 0, "createdAt": 1774000119000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_120", "ar": "يضع", "synonyms": ["put"], "pos": "أفعال", "stage": 0, "createdAt": 1774000120000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_121", "ar": "يرتدي", "synonyms": ["wear"], "pos": "أفعال", "stage": 0, "createdAt": 1774000121000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_122", "ar": "يدرس", "synonyms": ["study"], "pos": "أفعال", "stage": 0, "createdAt": 1774000122000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_123", "ar": "يستمتع", "synonyms": ["enjoy"], "pos": "أفعال", "stage": 0, "createdAt": 1774000123000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_124", "ar": "يكلف", "synonyms": ["cost"], "pos": "أفعال", "stage": 0, "createdAt": 1774000124000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_125", "ar": "يؤذي", "synonyms": ["hurt"], "pos": "أفعال", "stage": 0, "createdAt": 1774000125000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_126", "ar": "ينفجر", "synonyms": ["burst"], "pos": "أفعال", "stage": 0, "createdAt": 1774000126000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_127", "ar": "يبدأ", "synonyms": ["begin"], "pos": "أفعال", "stage": 0, "createdAt": 1774000127000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_128", "ar": "يسمع", "synonyms": ["hear"], "pos": "أفعال", "stage": 0, "createdAt": 1774000128000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_129", "ar": "يحارب", "synonyms": ["fight"], "pos": "أفعال", "stage": 0, "createdAt": 1774000129000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_130", "ar": "يبقي / يحفظ", "synonyms": ["keep"], "pos": "أفعال", "stage": 0, "createdAt": 1774000130000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_131", "ar": "يخيط", "synonyms": ["sew"], "pos": "أفعال", "stage": 0, "createdAt": 1774000131000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_132", "ar": "يقطف", "synonyms": ["pick"], "pos": "أفعال", "stage": 0, "createdAt": 1774000132000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_133", "ar": "يحضر", "synonyms": ["prepare"], "pos": "أفعال", "stage": 0, "createdAt": 1774000133000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_134", "ar": "يحتفل", "synonyms": ["celebrate"], "pos": "أفعال", "stage": 0, "createdAt": 1774000134000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_135", "ar": "يمسك / يلتقط", "synonyms": ["catch"], "pos": "أفعال", "stage": 0, "createdAt": 1774000135000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_136", "ar": "يمثل", "synonyms": ["act"], "pos": "أفعال", "stage": 0, "createdAt": 1774000136000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_137", "ar": "يستطيع", "synonyms": ["can"], "pos": "أفعال", "stage": 0, "createdAt": 1774000137000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_138", "ar": "يشرح / يفسر", "synonyms": ["explain"], "pos": "أفعال", "stage": 0, "createdAt": 1774000138000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_139", "ar": "يرشد / يوجه", "synonyms": ["guide"], "pos": "أفعال", "stage": 0, "createdAt": 1774000139000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_140", "ar": "يصمم", "synonyms": ["design"], "pos": "أفعال", "stage": 0, "createdAt": 1774000140000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_141", "ar": "يدفع", "synonyms": ["push"], "pos": "أفعال", "stage": 0, "createdAt": 1774000141000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_142", "ar": "يظهر / يعرض", "synonyms": ["show"], "pos": "أفعال", "stage": 0, "createdAt": 1774000142000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_143", "ar": "يعد / يحسب", "synonyms": ["count"], "pos": "أفعال", "stage": 0, "createdAt": 1774000143000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_144", "ar": "يساعد", "synonyms": ["help"], "pos": "أفعال", "stage": 0, "createdAt": 1774000144000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_145", "ar": "يخلط", "synonyms": ["mix"], "pos": "أفعال", "stage": 0, "createdAt": 1774000145000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_146", "ar": "يشوّح", "synonyms": ["sauté"], "pos": "أفعال", "stage": 0, "createdAt": 1774000146000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_147", "ar": "يذيب / يذوب", "synonyms": ["melt"], "pos": "أفعال", "stage": 0, "createdAt": 1774000147000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}, {"id": "w_verb_148", "ar": "يضيف", "synonyms": ["add"], "pos": "أفعال", "stage": 0, "createdAt": 1774000148000, "nextReviewAt": 1795640400000, "archivedUntilNextYear": false}];
+
+  const STAGE_CONFIG = [
+    { index: 0, label: "بعد يوم", nextDays: 1, nextLabel: "بعد يوم" },
+    { index: 1, label: "بعد 3 أيام", nextDays: 3, nextLabel: "بعد 3 أيام" },
+    { index: 2, label: "بعد أسبوع", nextDays: 7, nextLabel: "بعد أسبوع" },
+    { index: 3, label: "بعد أسبوعين", nextDays: 14, nextLabel: "بعد أسبوعين" },
+    { index: 4, label: "بعد شهر", nextDays: 30, nextLabel: "بعد شهر" },
+    { index: 5, label: "بعد عام", nextDays: 365, nextLabel: "بعد عام" }
+  ];
+
+  const CATEGORIES = [
+    "الكل",
+    "أسماء",
+    "أفعال",
+    "صفات",
+    "ظروف",
+    "أسماء إشارة",
+    "ضمائر",
+    "حروف جر وربط",
+    "أخرى"
+  ];
+
+  const MAIN_STAGE_TABS = [
+    { stage: 0, label: "بعد يوم" },
+    { stage: 1, label: "بعد 3 أيام" },
+    { stage: 2, label: "بعد أسبوع" },
+    { stage: 3, label: "بعد أسبوعين" },
+    { stage: 4, label: "بعد شهر" },
+    { stage: 5, label: "بعد عام" }
+  ];
+
+  let words = [];
+  let selectedCategory = "الكل";
+  let selectedWordIds = new Set();
+  let activeStageTab = 0;
+  let archiveDisplayLimit = 50;
+  let currentSessionIds = [];
+  let sessionResults = {};
+  let drillQueue = [];
+  let activeDrillWordId = null;
+  let sessionMode = "due";
+
+  function startOfTodayMs() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  }
+
+  function formatDateAr(ms) {
+    const d = new Date(ms);
+    return d.toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+  }
+
+  function getTodayIsoDate() {
+    const d = new Date(startOfTodayMs());
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function parseIsoDateToStartMs(isoStr) {
+    if (!isoStr || typeof isoStr !== "string") return null;
+    const parts = isoStr.trim().split("-");
+    if (parts.length !== 3) return null;
+    const y = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10) - 1;
+    const day = parseInt(parts[2], 10);
+    if (isNaN(y) || isNaN(m) || isNaN(day)) return null;
+    return new Date(y, m, day).getTime();
+  }
+
+  function syncDefaultDateForStage() {
+    const stageSelectEl = document.getElementById("customStageSelect");
+    const dateInputEl = document.getElementById("customReviewDateInput");
+    if (!stageSelectEl || !dateInputEl) return;
+    const stIdx = Math.max(0, Math.min(5, parseInt(stageSelectEl.value, 10) || 0));
+    const cfg = STAGE_CONFIG[stIdx] || STAGE_CONFIG[0];
+    const targetMs = startOfTodayMs() + cfg.nextDays * DAY_MS;
+    const d = new Date(targetMs);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    dateInputEl.value = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function setAddDateToToday() {
+    const dateInputEl = document.getElementById("customReviewDateInput");
+    if (dateInputEl) dateInputEl.value = getTodayIsoDate();
+  }
+
+  function speakEnglishWord(textOrArray) {
+    if (!("speechSynthesis" in window)) {
+      showToast("المتصفح لا يدعم النطق الصوتي");
+      return;
+    }
+    const text = Array.isArray(textOrArray)
+      ? textOrArray.join(", ")
+      : String(textOrArray || "").trim();
+    if (!text) return;
+
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function escapeJsSingle(str) {
+    return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function loadWords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          words = parsed.map(w => {
+            if (!w || typeof w !== "object") return w;
+            const copy = { ...w };
+            delete copy.sentence;
+            delete copy.photoUrl;
+            return copy;
+          });
+          return;
+        }
+      }
+    } catch (e) {
+      console.error("Storage read error:", e);
+    }
+    words = [];
+  }
+
+  function saveWords() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+    } catch (e) {
+      showToast("تعذر الحفظ المحلي: تحقق من مساحة التخزين");
+    }
+    renderHeaderStats();
+  }
+
+  function parseSynonyms(rawEn) {
+    return rawEn
+      .split(/[,;،؛]+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+  }
+
+  function isWordDue(word) {
+    return !word.archivedUntilNextYear && word.nextReviewAt <= startOfTodayMs();
+  }
+
+  function getDueWords() {
+    return words
+      .filter(isWordDue)
+      .sort((a, b) => a.nextReviewAt - b.nextReviewAt || a.createdAt - b.createdAt);
+  }
+
+  function renderHeaderStats() {
+    const todayStart = startOfTodayMs();
+    document.getElementById("todayDateLabel").textContent = formatDateAr(todayStart);
+
+    const dueCount = getDueWords().length;
+    const totalCount = words.length;
+    const yearDeferredCount = words.filter(w => w.archivedUntilNextYear && w.nextReviewAt > todayStart).length;
+
+    document.getElementById("statsStrip").innerHTML = `
+      <div class="stat-chip">مستحقة اليوم: <strong>${dueCount}</strong></div>
+      <div class="stat-chip">إجمالي الكلمات: <strong>${totalCount}</strong></div>
+      <div class="stat-chip">مؤجلة لعام: <strong>${yearDeferredCount}</strong></div>
+    `;
+    syncMenuCounter();
+  }
+
+  function toggleMoreMenu(e) {
+    if (e) e.stopPropagation();
+    const dd = document.getElementById("moreDropdown");
+    if (!dd) return;
+    syncMenuCounter();
+    dd.classList.toggle("open");
+  }
+
+  function closeMoreMenu() {
+    const dd = document.getElementById("moreDropdown");
+    if (dd) dd.classList.remove("open");
+  }
+
+  function syncMenuCounter() {
+    const el = document.getElementById("menuSelectedCounter");
+    if (el) el.textContent = `المحدد: ${selectedWordIds.size} كلمة`;
+  }
+
+  function getVisibleWordIdsInCurrentTab() {
+    const activePanel = document.querySelector(".tab-panel.active");
+    if (!activePanel) return [];
+    const ids = [];
+    activePanel.querySelectorAll("[data-select-word-id]").forEach(el => {
+      const id = el.getAttribute("data-select-word-id");
+      if (id && !ids.includes(id)) ids.push(id);
+    });
+    return ids;
+  }
+
+  function menuSelectVisibleAction() {
+    const ids = getVisibleWordIdsInCurrentTab();
+    if (ids.length === 0) {
+      showToast("لا توجد كلمات ظاهرة لتحديدها");
+      closeMoreMenu();
+      return;
+    }
+    ids.forEach(id => selectedWordIds.add(id));
+    updateSelectionVisuals();
+    showToast(`تم تحديد ${ids.length} كلمة`);
+    closeMoreMenu();
+  }
+
+  function menuClearSelectionAction() {
+    selectedWordIds.clear();
+    updateSelectionVisuals();
+    showToast("تم إلغاء التحديد");
+    closeMoreMenu();
+  }
+
+  function runFromMoreMenu(fn) {
+    closeMoreMenu();
+    if (typeof fn === "function") fn();
+  }
+
+  document.addEventListener("click", (e) => {
+    const wrap = document.querySelector(".more-menu-wrap");
+    if (wrap && !wrap.contains(e.target)) {
+      closeMoreMenu();
+    }
+  });
+
+  function toggleSelectWord(wordId) {
+    if (!wordId) return;
+    if (selectedWordIds.has(wordId)) {
+      selectedWordIds.delete(wordId);
+    } else {
+      selectedWordIds.add(wordId);
+    }
+    updateSelectionVisuals();
+  }
+
+  function updateSelectionVisuals() {
+    document.querySelectorAll("[data-select-word-id]").forEach(el => {
+      const wid = el.getAttribute("data-select-word-id");
+      const checked = selectedWordIds.has(wid);
+      if (el.type === "checkbox") {
+        el.checked = checked;
+      }
+      const card = el.closest(".word-card, .quiz-item");
+      if (card) {
+        card.classList.toggle("selected-word-card", checked);
+      }
+    });
+    syncMenuCounter();
+  }
+
+  function bulkDeleteSelected() {
+    const ids = Array.from(selectedWordIds);
+    if (ids.length === 0) {
+      showToast("حدد كلمة واحدة أو أكثر أولاً");
+      return;
+    }
+    if (!confirm(`هل تريد حذف ${ids.length} كلمة محددة نهائياً؟`)) return;
+    const idSet = new Set(ids);
+    words = words.filter(w => !idSet.has(w.id));
+    currentSessionIds = currentSessionIds.filter(id => !idSet.has(id));
+    ids.forEach(id => delete sessionResults[id]);
+    drillQueue = drillQueue.filter(id => !idSet.has(id));
+    if (idSet.has(activeDrillWordId)) {
+      activeDrillWordId = drillQueue.shift() || null;
+    }
+    selectedWordIds.clear();
+    saveWords();
+    renderRecentAdded();
+    renderStagesTab();
+    renderCategoryPills();
+    renderArchive();
+    renderReviewSession();
+    renderDrillSection();
+    showToast(`تم حذف ${ids.length} كلمة`);
+  }
+
+  function bulkReviewSelected() {
+    const ids = Array.from(selectedWordIds);
+    if (ids.length === 0) {
+      showToast("حدد كلمة واحدة أو أكثر لمراجعتها");
+      return;
+    }
+    sessionMode = "free";
+    currentSessionIds = ids.slice();
+    sessionResults = {};
+    selectedWordIds.clear();
+    document.getElementById("sessionTitleLabel").textContent = "مراجعة الكلمات المحددة";
+    document.getElementById("dueSummaryText").textContent = `تم تجهيز ${ids.length} كلمة محددة للمراجعة`;
+    switchTab("review");
+    renderReviewSession();
+    renderDrillSection();
+    showToast(`بدأت مراجعة ${ids.length} كلمة محددة`);
+  }
+
+  function bulkAdvanceStageSelected() {
+    const ids = Array.from(selectedWordIds);
+    if (ids.length === 0) {
+      showToast("حدد كلمة واحدة أو أكثر لنقلها للمرحلة التالية");
+      return;
+    }
+    const todayStart = startOfTodayMs();
+    let movedCount = 0;
+    ids.forEach(id => {
+      const w = words.find(item => item.id === id);
+      if (!w) return;
+      const cur = typeof w.stage === "number" ? w.stage : 0;
+      const nextIdx = Math.min(cur + 1, 5);
+      const cfg = STAGE_CONFIG[nextIdx] || STAGE_CONFIG[1];
+      w.stage = nextIdx;
+      w.nextReviewAt = todayStart + cfg.nextDays * DAY_MS;
+      w.archivedUntilNextYear = (nextIdx === 5);
+      movedCount++;
+    });
+    selectedWordIds.clear();
+    saveWords();
+    renderRecentAdded();
+    renderStagesTab();
+    renderCategoryPills();
+    renderArchive();
+    renderReviewSession();
+    showToast(`تم نقل ${movedCount} كلمة إلى المرحلة التالية`);
+  }
+
+  function switchTab(tabName) {
+    closeMoreMenu();
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+    document.getElementById("tab-" + tabName).classList.add("active");
+    document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+
+    if (tabName === "review") {
+      renderReviewTab();
+    } else if (tabName === "add") {
+      renderRecentAdded();
+    } else if (tabName === "stages") {
+      renderStagesTab();
+    } else if (tabName === "archive") {
+      renderCategoryPills();
+      renderArchive();
+    }
+  }
+
+  function handleAddWord(event) {
+    event.preventDefault();
+    const arInput = document.getElementById("arInput");
+    const enInput = document.getElementById("enInput");
+    const posInput = document.getElementById("posInput");
+    const stageSelectEl = document.getElementById("customStageSelect");
+    const dateInputEl = document.getElementById("customReviewDateInput");
+
+    const ar = arInput.value.trim();
+    const synonyms = parseSynonyms(enInput.value);
+    const pos = posInput.value;
+
+    if (!ar || synonyms.length === 0) {
+      showToast("يرجى إدخال المعنى العربي وكلمة إنجليزية واحدة على الأقل");
+      return;
+    }
+
+    const existingMatch = findDuplicateWord(ar, synonyms);
+    if (existingMatch) {
+      showToast(`الكلمة "${existingMatch.synonyms.join(" / ")}" (${existingMatch.ar}) موجودة مسبقاً ولم تُضف`);
+      return;
+    }
+
+    const now = Date.now();
+    const todayStart = startOfTodayMs();
+    const chosenStage = stageSelectEl ? Math.max(0, Math.min(5, parseInt(stageSelectEl.value, 10) || 0)) : 0;
+    const stageCfg = STAGE_CONFIG[chosenStage] || STAGE_CONFIG[0];
+    const parsedCustomMs = parseIsoDateToStartMs(dateInputEl ? dateInputEl.value : "");
+    const chosenNextReviewAt = parsedCustomMs !== null ? parsedCustomMs : (todayStart + stageCfg.nextDays * DAY_MS);
+
+    const newWord = {
+      id: "w_" + now + "_" + Math.random().toString(36).slice(2, 7),
+      ar,
+      synonyms,
+      pos,
+      stage: chosenStage,
+      createdAt: now,
+      nextReviewAt: chosenNextReviewAt,
+      archivedUntilNextYear: (chosenStage === 5)
+    };
+
+    words.unshift(newWord);
+    saveWords();
+
+    arInput.value = "";
+    enInput.value = "";
+    arInput.focus();
+
+    renderRecentAdded();
+    showToast(`تمت إضافة "${ar}" وستظهر في جدول المراجعة (${stageCfg.label})`);
+  }
+
+  function renderRecentAdded() {
+    const container = document.getElementById("recentAddedList");
+    const recent = words.slice(0, 8);
+    if (recent.length === 0) {
+      container.innerHTML = `<div class="empty-state">لم تُضف أي كلمات بعد. ابدأ بإضافة كلمتك الأولى بالأعلى.</div>`;
+      return;
+    }
+
+    container.innerHTML = recent.map(w => `
+      <div class="word-card">
+        <div class="word-card-header">
+          <div>
+            <strong>${escapeHtml(w.ar)}</strong>
+            <span class="badge">${escapeHtml(w.pos)}</span>
+          </div>
+          <div class="row-inline" style="gap:6px;">
+            <span class="accepted-list">${escapeHtml(w.synonyms[0])}</span>
+            <button type="button" class="audio-btn" title="نطق الكلمة" onclick="speakEnglishWord('${escapeJsSingle(w.synonyms[0])}')">🔊 نطق</button>
+          </div>
+        </div>
+        <div class="word-meta">
+          <span>المرحلة: ${STAGE_CONFIG[w.stage]?.label || "بعد يوم"}</span>
+          <span>المراجعة القادمة: ${formatDateAr(w.nextReviewAt)}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function getBatchSize() {
+    const batchInput = document.getElementById("batchSizeInput");
+    let batchSize = parseInt(batchInput ? batchInput.value : 15, 10);
+    if (isNaN(batchSize) || batchSize < 1) batchSize = 15;
+    if (batchSize > 100) batchSize = 100;
+    if (batchInput) batchInput.value = batchSize;
+    return batchSize;
+  }
+
+  function startFreePractice() {
+    const batchSize = getBatchSize();
+    const posSelect = document.getElementById("freePosSelect");
+    const chosenPos = posSelect ? posSelect.value : "الكل";
+
+    const pool = words.filter(w => chosenPos === "الكل" || w.pos === chosenPos);
+    if (pool.length === 0) {
+      showToast("لا توجد كلمات في هذا القسم للمراجعة الحرة");
+      return;
+    }
+
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    sessionMode = "free";
+    currentSessionIds = shuffled.slice(0, batchSize).map(w => w.id);
+    sessionResults = {};
+
+    document.getElementById("sessionTitleLabel").textContent =
+      chosenPos === "الكل"
+        ? "مراجعة حرة عشوائية (لا تغيّر مواعيد التكرار)"
+        : `مراجعة حرة: ${chosenPos} (لا تغيّر مواعيد التكرار)`;
+    document.getElementById("dueSummaryText").textContent =
+      `قائمة حرة من ${currentSessionIds.length} كلمة — مواعيد SRS محفوظة كما هي`;
+
+    renderReviewSession();
+    renderDrillSection();
+  }
+
+  function startNewSession(forceReset = false) {
+    const batchSize = getBatchSize();
+    const due = getDueWords();
+    document.getElementById("dueSummaryText").textContent =
+      due.length > 0
+        ? `يوجد ${due.length} كلمة مستحقة للمراجعة اليوم`
+        : "لا توجد كلمات مستحقة اليوم في الجدول التلقائي";
+
+    if (forceReset) {
+      sessionMode = "due";
+    }
+
+    if (sessionMode === "free" && !forceReset) {
+      const existingSet = new Set(words.map(w => w.id));
+      currentSessionIds = currentSessionIds.filter(id => existingSet.has(id));
+      document.getElementById("sessionTitleLabel").textContent = "مراجعة حرة (لا تغيّر مواعيد التكرار)";
+      renderReviewSession();
+      renderDrillSection();
+      return;
+    }
+
+    document.getElementById("sessionTitleLabel").textContent = "جلسة المراجعة المجدولة (ترجمة عكسية)";
+
+    if (forceReset || currentSessionIds.length === 0) {
+      currentSessionIds = due.slice(0, batchSize).map(w => w.id);
+      sessionResults = {};
+    } else {
+      const existingSet = new Set(words.map(w => w.id));
+      currentSessionIds = currentSessionIds.filter(id => existingSet.has(id));
+    }
+
+    renderReviewSession();
+    renderDrillSection();
+  }
+
+  function renderReviewTab() {
+    renderHeaderStats();
+    startNewSession(false);
+  }
+
+  function renderReviewSession() {
+    const container = document.getElementById("reviewContainer");
+
+    if (currentSessionIds.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          لا توجد كلمات في قائمة المراجعة الحالية.<br/>
+          يمكنك إضافة كلمات جديدة من تبويب <strong>كلمات جديدة</strong> أو إعادة أي كلمة من <strong>الأرشيف</strong>.
+        </div>
+      `;
+      return;
+    }
+
+    const itemsHtml = currentSessionIds.map((id, idx) => {
+      const word = words.find(w => w.id === id);
+      if (!word) return "";
+
+      const res = sessionResults[id];
+      const statusClass = res ? (res.status === "ok" ? "ok" : "err") : "";
+      const stageInfo = STAGE_CONFIG[word.stage] || STAGE_CONFIG[0];
+      const checked = selectedWordIds.has(word.id);
+
+      let feedbackHtml = "";
+      if (res) {
+        if (res.status === "ok") {
+          const spokenWord = res.typed || word.synonyms[0];
+          feedbackHtml = `
+            <div class="feedback-box" style="color: var(--success);">
+              <div class="row-inline" style="justify-content:space-between;">
+                <span><strong>إجابة صحيحة!</strong> المرحلة الحالية: <strong>${stageInfo.label}</strong> (${formatDateAr(word.nextReviewAt)}).</span>
+                <button type="button" class="audio-btn" onclick="speakEnglishWord('${escapeJsSingle(spokenWord)}')">🔊 ${escapeHtml(spokenWord)}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="feedback-box" style="color: var(--danger);">
+              <strong>إجابة غير مطابقة</strong> — أُضيفت للتدريب الفوري وجُدولت لمراجعة قريبة (${formatDateAr(word.nextReviewAt)}).<br/>
+              الكلمة المطلوبة: <span class="accepted-list">${escapeHtml(word.synonyms[0])}</span>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="quiz-item ${statusClass} ${checked ? "selected-word-card" : ""}" id="quiz-item-${word.id}">
+          <div class="quiz-prompt">
+            <div>
+              <label style="display:inline-flex; align-items:center; gap:5px; margin:0 0 0 6px; cursor:pointer; font-size:0.82rem;">
+                <input type="checkbox" data-select-word-id="${word.id}" ${checked ? "checked" : ""} onchange="toggleSelectWord('${word.id}')" />
+                <span>تحديد</span>
+              </label>
+              <span class="badge">#${idx + 1}</span>
+              <span class="badge">${escapeHtml(word.pos)}</span>
+              <span class="badge">${stageInfo.label}</span>
+              <div class="ar-word" style="margin-top:6px;">${escapeHtml(word.ar)}</div>
+            </div>
+          </div>
+          <input
+            type="text"
+            class="en-input"
+            id="ans-${word.id}"
+            placeholder="اكتب الكلمة الإنجليزية هنا..."
+            value="${res ? escapeHtml(res.typed) : ""}"
+            ${res ? "disabled" : ""}
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            onkeydown="if(event.key==='Enter' && !this.disabled){ checkSingleAnswer('${word.id}'); }"
+          />
+          <div class="row-inline" style="margin-top:8px;">
+            ${
+              !res
+                ? `<button type="button" class="btn btn-success btn-sm" onclick="checkSingleAnswer('${word.id}')">تحقق من الإملاء</button>`
+                : `<span style="font-size:0.78rem; color:var(--muted);">تم التقييم</span>`
+            }
+          </div>
+          ${feedbackHtml}
+        </div>
+      `;
+    }).join("");
+
+    const hasPending = currentSessionIds.some(id => !sessionResults[id]);
+
+    container.innerHTML = `
+      ${itemsHtml}
+      ${
+        hasPending
+          ? `<button type="button" class="btn btn-primary" onclick="checkAllAnswers()">تصحيح جميع الكلمات في القائمة</button>`
+          : `<button type="button" class="btn btn-secondary" onclick="startNewSession(true)">بدء قائمة مراجعة جديدة</button>`
+      }
+    `;
+  }
+
+  function isValidAnySynonym(word, typed) {
+    const cleanTyped = String(typed || "").trim().toLowerCase();
+    if (!cleanTyped) return false;
+    const list = Array.isArray(word.synonyms) ? word.synonyms : [];
+    return list.some(syn => String(syn || "").trim().toLowerCase() === cleanTyped);
+  }
+
+  function checkSingleAnswer(wordId, skipRender = false) {
+    if (sessionResults[wordId]) return;
+    const word = words.find(w => w.id === wordId);
+    if (!word) return;
+
+    const inputEl = document.getElementById("ans-" + wordId);
+    const typed = inputEl ? inputEl.value.trim() : "";
+
+    const isExactMatch = isValidAnySynonym(word, typed);
+    const todayStart = startOfTodayMs();
+
+    if (isExactMatch) {
+      if (sessionMode === "due") {
+        const nextStageIndex = Math.min((typeof word.stage === "number" ? word.stage : 0) + 1, 5);
+        const nextCfg = STAGE_CONFIG[nextStageIndex] || STAGE_CONFIG[1];
+        word.stage = nextStageIndex;
+        word.nextReviewAt = todayStart + nextCfg.nextDays * DAY_MS;
+        word.archivedUntilNextYear = (nextStageIndex === 5);
+        saveWords();
+      }
+      sessionResults[wordId] = { status: "ok", typed };
+      speakEnglishWord(typed || word.synonyms[0]);
+    } else {
+      if (sessionMode === "due") {
+        word.stage = 0;
+        word.archivedUntilNextYear = false;
+        word.nextReviewAt = todayStart + 1 * DAY_MS;
+        saveWords();
+      }
+      sessionResults[wordId] = { status: "err", typed };
+      if (!drillQueue.includes(wordId) && activeDrillWordId !== wordId) {
+        drillQueue.push(wordId);
+        if (!activeDrillWordId) {
+          activeDrillWordId = drillQueue.shift();
+        }
+      }
+    }
+    if (!skipRender) {
+      renderReviewSession();
+      renderDrillSection();
+    }
+  }
+
+  function checkAllAnswers() {
+    currentSessionIds.forEach(id => {
+      if (!sessionResults[id]) {
+        checkSingleAnswer(id, true);
+      }
+    });
+    renderReviewSession();
+    renderDrillSection();
+    showToast("تم تصحيح القائمة وتحديث مواعيد المراجعة");
+  }
+
+  function renderDrillSection() {
+    const container = document.getElementById("drillContainer");
+    if (!activeDrillWordId) {
+      container.innerHTML = "";
+      return;
+    }
+
+    const word = words.find(w => w.id === activeDrillWordId);
+    if (!word) {
+      activeDrillWordId = drillQueue.shift() || null;
+      renderDrillSection();
+      return;
+    }
+
+    const remainingCount = drillQueue.length;
+    container.innerHTML = `
+      <div class="drill-box">
+        <div class="session-bar" style="margin-bottom:6px;">
+          <span class="badge badge-drill">تدريب سريع للكلمات غير المطابقة</span>
+          <span class="hint" style="margin:0;">متبقٍ في التدريب: ${remainingCount + 1}</span>
+        </div>
+        <div><strong>المعنى:</strong> ${escapeHtml(word.ar)}</div>
+        <div class="row-inline" style="justify-content:space-between; gap:8px;">
+          <div class="drill-target" style="flex:1; margin:8px 0; cursor:pointer;" onclick="speakEnglishWord('${escapeJsSingle(word.synonyms[0])}')" title="اضغط للاستماع">${escapeHtml(word.synonyms[0])}</div>
+          <button type="button" class="audio-btn" onclick="speakEnglishWord('${escapeJsSingle(word.synonyms[0])}')">🔊 استمع</button>
+        </div>
+        <label for="drillInput" style="font-size:0.84rem;">اكتب الكلمة بدقة لتثبيتها الآن:</label>
+        <input
+          type="text"
+          id="drillInput"
+          class="en-input"
+          placeholder="أعد كتابة الإملاء الصحيح..."
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          onkeydown="if(event.key==='Enter') submitDrill('${word.id}');"
+        />
+        <div class="row-inline" style="margin-top:10px;">
+          <button type="button" class="btn btn-success btn-sm" onclick="submitDrill('${word.id}')">تأكيد التدريب</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function submitDrill(wordId) {
+    const word = words.find(w => w.id === wordId);
+    if (!word) return;
+
+    const inputEl = document.getElementById("drillInput");
+    const typed = inputEl ? inputEl.value.trim() : "";
+    const ok = isValidAnySynonym(word, typed);
+
+    if (!ok) {
+      showToast("الإملاء غير مطابق بعد، حاول مرة أخرى بدقة");
+      if (inputEl) inputEl.focus();
+      return;
+    }
+
+    activeDrillWordId = drillQueue.shift() || null;
+    renderDrillSection();
+    showToast(`تم التدريب على "${word.ar}" وستعود غداً في المراجعة`);
+  }
+
+  function setWordStage(wordId, targetStage) {
+    const word = words.find(w => w.id === wordId);
+    if (!word) return;
+    const clamped = Math.max(0, Math.min(5, targetStage));
+    const cfg = STAGE_CONFIG[clamped] || STAGE_CONFIG[0];
+    const todayStart = startOfTodayMs();
+
+    word.stage = clamped;
+    word.nextReviewAt = todayStart + cfg.nextDays * DAY_MS;
+    word.archivedUntilNextYear = (clamped === 5);
+    if (selectedWordIds.has(wordId)) {
+      selectedWordIds.delete(wordId);
+      updateSelectionVisuals();
+    }
+    saveWords();
+
+    renderArchive();
+    renderCategoryPills();
+    renderStagesTab();
+    showToast(`تم نقل "${word.ar}" إلى (${cfg.label})`);
+  }
+
+  function stepWordStage(wordId, delta) {
+    const word = words.find(w => w.id === wordId);
+    if (!word) return;
+    const current = typeof word.stage === "number" ? word.stage : 0;
+    setWordStage(wordId, current + delta);
+  }
+
+  function renderStagesTab() {
+    const pillsEl = document.getElementById("stagesTabPills");
+    const listEl = document.getElementById("stagesTabList");
+    if (!pillsEl || !listEl) return;
+
+    pillsEl.innerHTML = MAIN_STAGE_TABS.map(st => {
+      const count = words.filter(w => w.stage === st.stage).length;
+      const activeClass = activeStageTab === st.stage ? "active" : "";
+      return `
+        <button type="button" class="cat-btn ${activeClass}" onclick="selectMainStageTab(${st.stage})">
+          ${escapeHtml(st.label)} (${count})
+        </button>
+      `;
+    }).join("");
+
+    const filtered = words.filter(w => w.stage === activeStageTab);
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">لا توجد كلمات في مرحلة (${escapeHtml(STAGE_CONFIG[activeStageTab]?.label || "")}).</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(w => {
+      const checked = selectedWordIds.has(w.id);
+      return `
+        <div class="word-card ${checked ? "selected-word-card" : ""}">
+          <div class="word-card-header">
+            <div>
+              <label style="display:inline-flex; align-items:center; gap:5px; margin:0 0 0 6px; cursor:pointer; font-size:0.82rem;">
+                <input type="checkbox" data-select-word-id="${w.id}" ${checked ? "checked" : ""} onchange="toggleSelectWord('${w.id}')" />
+                <span>تحديد</span>
+              </label>
+              <strong>${escapeHtml(w.ar)}</strong>
+              <span class="badge">${escapeHtml(w.pos)}</span>
+            </div>
+            <div class="row-inline" style="gap:6px;">
+              <span class="accepted-list" style="cursor:pointer;" onclick="speakEnglishWord('${escapeJsSingle(w.synonyms[0])}')">${escapeHtml(w.synonyms[0])}</span>
+              <button type="button" class="audio-btn" onclick="speakEnglishWord('${escapeJsSingle(w.synonyms[0])}')">🔊</button>
+            </div>
+          </div>
+          <div class="word-meta">
+            <span>المراجعة القادمة: ${formatDateAr(w.nextReviewAt)}</span>
+          </div>
+          <div class="row-inline" style="margin-top:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="stepWordStage('${w.id}', -1)" ${(w.stage || 0) <= 0 ? "disabled" : ""}>
+              ◀ المرحلة السابقة
+            </button>
+            <button type="button" class="btn btn-success btn-sm" onclick="stepWordStage('${w.id}', 1)" ${(w.stage || 0) >= 5 ? "disabled" : ""}>
+              المرحلة التالية ▶
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function selectMainStageTab(stageIdx) {
+    activeStageTab = stageIdx;
+    renderStagesTab();
+  }
+
+  function renderCategoryPills() {
+    const container = document.getElementById("categoryPills");
+    container.innerHTML = CATEGORIES.map(cat => {
+      const count = cat === "الكل" ? words.length : words.filter(w => w.pos === cat).length;
+      const activeClass = selectedCategory === cat ? "active" : "";
+      return `
+        <button type="button" class="cat-btn ${activeClass}" onclick="selectCategory('${escapeAttr(cat)}')">
+          ${escapeHtml(cat)} (${count})
+        </button>
+      `;
+    }).join("");
+  }
+
+  function selectCategory(cat) {
+    selectedCategory = cat;
+    archiveDisplayLimit = 50;
+    renderCategoryPills();
+    renderArchive();
+  }
+
+  function showMoreArchive() {
+    archiveDisplayLimit += 50;
+    renderArchive();
+  }
+
+  function renderArchive() {
+    const listEl = document.getElementById("archiveList");
+    const q = (document.getElementById("archiveSearchInput")?.value || "").trim().toLowerCase();
+
+    const filtered = words.filter(w => {
+      const catMatch = selectedCategory === "الكل" || w.pos === selectedCategory;
+      const searchMatch =
+        !q ||
+        w.ar.toLowerCase().includes(q) ||
+        w.synonyms.some(s => s.toLowerCase().includes(q));
+      return catMatch && searchMatch;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">لا توجد كلمات مطابقة للعرض في هذا القسم.</div>`;
+      return;
+    }
+
+    const visibleItems = filtered.slice(0, archiveDisplayLimit);
+    const remaining = filtered.length - visibleItems.length;
+
+    const cardsHtml = visibleItems.map(w => {
+      const stageText = STAGE_CONFIG[w.stage]?.label || "بعد يوم";
+      const dueBadge = isWordDue(w)
+        ? `<span class="badge" style="background:#dcfce7; color:#166534;">مستحقة اليوم</span>`
+        : `<span class="badge">القادمة: ${formatDateAr(w.nextReviewAt)}</span>`;
+      const checked = selectedWordIds.has(w.id);
+
+      return `
+        <div class="word-card ${checked ? "selected-word-card" : ""}">
+          <div class="word-card-header">
+            <div>
+              <label style="display:inline-flex; align-items:center; gap:5px; margin:0 0 0 6px; cursor:pointer; font-size:0.82rem;">
+                <input type="checkbox" data-select-word-id="${w.id}" ${checked ? "checked" : ""} onchange="toggleSelectWord('${w.id}')" />
+                <span>تحديد</span>
+              </label>
+              <strong>${escapeHtml(w.ar)}</strong>
+              <span class="badge">${escapeHtml(w.pos)}</span>
+              ${dueBadge}
+            </div>
+            <div class="row-inline" style="gap:6px;">
+              <span class="accepted-list" style="cursor:pointer;" onclick="speakEnglishWord('${escapeJsSingle(w.synonyms[0])}')">${escapeHtml(w.synonyms[0])}</span>
+              <button type="button" class="audio-btn" title="نطق الكلمة" onclick="speakEnglishWord('${escapeJsSingle(w.synonyms[0])}')">🔊</button>
+            </div>
+          </div>
+          <div class="word-meta">
+            <span>المرحلة: ${stageText}</span>
+            <span>تاريخ الإضافة: ${formatDateAr(w.createdAt)}</span>
+          </div>
+          <div class="row-inline" style="margin-top:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="requeueWord('${w.id}')">
+              إعادة لقائمة المراجعة الآن
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteWord('${w.id}')">
+              حذف
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const loadMoreBtn = remaining > 0
+      ? `<button type="button" class="btn btn-secondary" style="width:100%; margin-top:8px;" onclick="showMoreArchive()">عرض المزيد (${remaining} كلمة متبقية)</button>`
+      : "";
+
+    listEl.innerHTML = cardsHtml + loadMoreBtn;
+  }
+
+  function requeueWord(wordId) {
+    const word = words.find(w => w.id === wordId);
+    if (!word) return;
+
+    word.nextReviewAt = startOfTodayMs();
+    word.archivedUntilNextYear = false;
+    saveWords();
+
+    if (!currentSessionIds.includes(wordId)) {
+      currentSessionIds.unshift(wordId);
+    }
+    delete sessionResults[wordId];
+
+    renderArchive();
+    renderCategoryPills();
+    showToast(`تمت إعادة "${word.ar}" إلى قائمة المراجعة`);
+  }
+
+  function deleteWord(wordId) {
+    const word = words.find(w => w.id === wordId);
+    if (!word) return;
+    if (!confirm(`هل تريد حذف الكلمة "${word.ar}"؟`)) return;
+
+    words = words.filter(w => w.id !== wordId);
+    currentSessionIds = currentSessionIds.filter(id => id !== wordId);
+    delete sessionResults[wordId];
+    selectedWordIds.delete(wordId);
+    drillQueue = drillQueue.filter(id => id !== wordId);
+    if (activeDrillWordId === wordId) activeDrillWordId = drillQueue.shift() || null;
+
+    saveWords();
+    renderArchive();
+    renderCategoryPills();
+    renderRecentAdded();
+    showToast("تم حذف الكلمة");
+  }
+
+  function exportData() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      words
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "vocab-srs-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("تم تصدير النسخة الاحتياطية");
+  }
+
+  function togglePasteBox(forceState) {
+    const box = document.getElementById("pasteJsonBox");
+    if (!box) return;
+    const nextVisible = typeof forceState === "boolean" ? forceState : (box.style.display === "none");
+    box.style.display = nextVisible ? "block" : "none";
+    if (nextVisible) {
+      const ta = document.getElementById("jsonPasteTextarea");
+      if (ta) ta.focus();
+    }
+  }
+
+  function normalizeArabicForMatch(ar) {
+    return String(ar || "")
+      .trim()
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  function normalizeEnglishList(synonyms) {
+    if (!Array.isArray(synonyms)) return [];
+    return synonyms
+      .map(s => String(s).trim().replace(/\s+/g, " ").toLowerCase())
+      .filter(Boolean);
+  }
+
+  function normalizeWordKey(w) {
+    const syns = normalizeEnglishList(w.synonyms).sort().join("|");
+    const ar = normalizeArabicForMatch(w.ar);
+    return `${ar}::${syns}`;
+  }
+
+  function findDuplicateWord(ar, synonyms) {
+    const targetKey = normalizeWordKey({ ar, synonyms });
+    const targetSyns = new Set(normalizeEnglishList(synonyms));
+
+    return words.find(w => {
+      if (normalizeWordKey(w) === targetKey) return true;
+      const existingSyns = normalizeEnglishList(w.synonyms);
+      return existingSyns.some(s => targetSyns.has(s));
+    }) || null;
+  }
+
+  function loadInitial148Split() {
+    const todayStart = startOfTodayMs();
+    const prepared = INITIAL_148_VERBS.map((v, idx) => {
+      const isFirst130 = idx < 130;
+      return {
+        ...v,
+        stage: isFirst130 ? 2 : 0,
+        nextReviewAt: todayStart + (isFirst130 ? 7 : 1) * DAY_MS,
+        archivedUntilNextYear: false
+      };
+    });
+    applyImportedWords({ words: prepared });
+    renderStagesTab();
+  }
+
+  function applyImportedWords(parsed) {
+    const importedWords = Array.isArray(parsed) ? parsed : parsed.words;
+    if (!Array.isArray(importedWords)) {
+      showToast("صيغة JSON غير صالحة");
+      return false;
+    }
+
+    const existingKeys = new Set(words.map(normalizeWordKey));
+    const existingSynsSet = new Set(words.flatMap(w => normalizeEnglishList(w.synonyms)));
+    const existingIds = new Set(words.map(w => w.id));
+    let addedCount = 0;
+    let skippedCount = 0;
+
+    for (const rawW of importedWords) {
+      if (!rawW || typeof rawW !== "object") continue;
+      const cleanedSyns = Array.isArray(rawW.synonyms)
+        ? rawW.synonyms.map(s => String(s).trim()).filter(Boolean)
+        : [];
+      const cleanedAr = String(rawW.ar || "").trim();
+      if (!cleanedAr || cleanedSyns.length === 0) continue;
+
+      const candidate = {
+        id: existingIds.has(rawW.id) || !rawW.id
+          ? "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)
+          : rawW.id,
+        ar: cleanedAr,
+        synonyms: cleanedSyns,
+        pos: rawW.pos || "أخرى",
+        stage: typeof rawW.stage === "number" ? rawW.stage : 0,
+        createdAt: typeof rawW.createdAt === "number" ? rawW.createdAt : Date.now(),
+        nextReviewAt: typeof rawW.nextReviewAt === "number" ? rawW.nextReviewAt : (startOfTodayMs() + DAY_MS),
+        archivedUntilNextYear: Boolean(rawW.archivedUntilNextYear)
+      };
+
+      const candidateSynsLower = normalizeEnglishList(candidate.synonyms);
+      const hasSameSyn = candidateSynsLower.some(s => existingSynsSet.has(s));
+      const key = normalizeWordKey(candidate);
+      if (existingKeys.has(key) || hasSameSyn) {
+        skippedCount++;
+        continue;
+      }
+
+      existingKeys.add(key);
+      candidateSynsLower.forEach(s => existingSynsSet.add(s));
+      existingIds.add(candidate.id);
+      words.push(candidate);
+      addedCount++;
+    }
+
+    saveWords();
+    renderRecentAdded();
+    renderCategoryPills();
+    renderArchive();
+    showToast(`تمت إضافة ${addedCount} كلمة جديدة (وتجاهل ${skippedCount} مكررة)`);
+    return true;
+  }
+
+  function importFromPastedJson() {
+    const ta = document.getElementById("jsonPasteTextarea");
+    const raw = ta ? ta.value.trim() : "";
+    if (!raw) {
+      showToast("الصق نص JSON أولاً");
+      return;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      if (applyImportedWords(parsed)) {
+        ta.value = "";
+        togglePasteBox(false);
+      }
+    } catch (err) {
+      showToast("تعذر قراءة النص، تأكد من لصق JSON كاملاً دون نقص");
+    }
+  }
+
+  function importData(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        applyImportedWords(parsed);
+      } catch (err) {
+        showToast("تعذر قراءة الملف");
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/'/g, "\\'");
+  }
+
+  (function initOfflineSupport() {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 180;
+      canvas.height = 180;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = "#14364c";
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 180, 180, 36);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 76px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("م", 90, 96);
+        const iconDataUrl = canvas.toDataURL("image/png");
+
+        const appleIcon = document.createElement("link");
+        appleIcon.rel = "apple-touch-icon";
+        appleIcon.sizes = "180x180";
+        appleIcon.href = iconDataUrl;
+        document.head.appendChild(appleIcon);
+
+        const stdIcon = document.createElement("link");
+        stdIcon.rel = "icon";
+        stdIcon.type = "image/png";
+        stdIcon.href = iconDataUrl;
+        document.head.appendChild(stdIcon);
+      }
+
+      if (location.protocol === "http:" || location.protocol === "https:") {
+        const manifest = {
+          name: "مفكرتي للمفردات",
+          short_name: "مفرداتي",
+          start_url: location.href,
+          scope: "./",
+          display: "standalone",
+          background_color: "#f4f6f9",
+          theme_color: "#14364c",
+          dir: "rtl",
+          lang: "ar"
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const mUrl = URL.createObjectURL(mBlob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = mUrl;
+        document.head.appendChild(link);
+      }
+    } catch (e) {}
+
+    if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+      const swCode = `
+        const CACHE_NAME = "vocab-srs-offline-v14";
+        self.addEventListener("install", event => {
+          event.waitUntil(
+            caches.open(CACHE_NAME).then(cache => cache.addAll(["./"]))
+          );
+          self.skipWaiting();
+        });
+        self.addEventListener("activate", event => {
+          event.waitUntil(
+            caches.keys().then(keys => Promise.all(
+              keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+            ))
+          );
+          self.clients.claim();
+        });
+        self.addEventListener("fetch", event => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(
+            caches.match(event.request).then(cached => {
+              if (cached) return cached;
+              return fetch(event.request).then(res => {
+                const clone = res.clone();
+                caches.open(CACHE_NAME).then(c => c.put(event.request, clone)).catch(() => {});
+                return res;
+              }).catch(() => cached || new Response("Offline", { status: 200 }));
+            })
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+  })();
+
+  syncDefaultDateForStage();
+  loadWords();
+  renderHeaderStats();
+  startNewSession(true);
+</script>
+</body>
+</html>
